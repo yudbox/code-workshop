@@ -1,33 +1,33 @@
-import type { Meta, StoryObj } from '@storybook/react';
-import { Button } from './Button';
+import type { Meta, StoryObj } from "@storybook/react";
+import { Button } from "./Button";
 
 /**
  * Button компонент из Design System
- * 
+ *
  * Базовый UI компонент для всех действий в приложении.
  * Поддерживает разные варианты и размеры.
  */
 const meta = {
-  title: 'UI/Button',
+  title: "UI/Button",
   component: Button,
   parameters: {
-    layout: 'centered',
+    layout: "centered",
   },
-  tags: ['autodocs'],
+  tags: ["autodocs"],
   argTypes: {
     variant: {
-      control: 'select',
-      options: ['primary', 'secondary', 'ghost', 'danger'],
-      description: 'Вариант отображения кнопки',
+      control: "select",
+      options: ["primary", "secondary", "ghost", "danger"],
+      description: "Вариант отображения кнопки",
     },
     size: {
-      control: 'select',
-      options: ['sm', 'md', 'lg'],
-      description: 'Размер кнопки',
+      control: "select",
+      options: ["sm", "md", "lg"],
+      description: "Размер кнопки",
     },
     disabled: {
-      control: 'boolean',
-      description: 'Отключить кнопку',
+      control: "boolean",
+      description: "Отключить кнопку",
     },
   },
 } satisfies Meta<typeof Button>;
@@ -40,8 +40,8 @@ type Story = StoryObj<typeof meta>;
  */
 export const Primary: Story = {
   args: {
-    variant: 'primary',
-    children: 'Primary Button',
+    variant: "primary",
+    children: "Primary Button",
   },
 };
 
@@ -50,8 +50,8 @@ export const Primary: Story = {
  */
 export const Secondary: Story = {
   args: {
-    variant: 'secondary',
-    children: 'Secondary Button',
+    variant: "secondary",
+    children: "Secondary Button",
   },
 };
 
@@ -60,8 +60,8 @@ export const Secondary: Story = {
  */
 export const Ghost: Story = {
   args: {
-    variant: 'ghost',
-    children: 'Ghost Button',
+    variant: "ghost",
+    children: "Ghost Button",
   },
 };
 
@@ -70,8 +70,8 @@ export const Ghost: Story = {
  */
 export const Danger: Story = {
   args: {
-    variant: 'danger',
-    children: 'Delete',
+    variant: "danger",
+    children: "Delete",
   },
 };
 
@@ -80,9 +80,9 @@ export const Danger: Story = {
  */
 export const Small: Story = {
   args: {
-    size: 'sm',
-    variant: 'primary',
-    children: 'Small Button',
+    size: "sm",
+    variant: "primary",
+    children: "Small Button",
   },
 };
 
@@ -91,9 +91,9 @@ export const Small: Story = {
  */
 export const Medium: Story = {
   args: {
-    size: 'md',
-    variant: 'primary',
-    children: 'Medium Button',
+    size: "md",
+    variant: "primary",
+    children: "Medium Button",
   },
 };
 
@@ -102,9 +102,9 @@ export const Medium: Story = {
  */
 export const Large: Story = {
   args: {
-    size: 'lg',
-    variant: 'primary',
-    children: 'Large Button',
+    size: "lg",
+    variant: "primary",
+    children: "Large Button",
   },
 };
 
@@ -113,8 +113,8 @@ export const Large: Story = {
  */
 export const Disabled: Story = {
   args: {
-    variant: 'primary',
-    children: 'Disabled Button',
+    variant: "primary",
+    children: "Disabled Button",
     disabled: true,
   },
 };
@@ -123,6 +123,9 @@ export const Disabled: Story = {
  * Все варианты вместе
  */
 export const AllVariants: Story = {
+  args: {
+    children: "Button",
+  },
   render: () => (
     <div className="flex flex-col gap-4">
       <div className="flex gap-2">

@@ -99,6 +99,9 @@ export const UserCard: Story = {
  * Несколько карточек в сетке
  */
 export const CardGrid: Story = {
+  args: {
+    children: "Card content",
+  },
   render: () => (
     <div className="grid grid-cols-3 gap-4 max-w-4xl">
       <Card hover>

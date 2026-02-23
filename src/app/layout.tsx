@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Providers } from "@/components/shared/Providers";
+import Header from "@/components/shared/Header";
 import "@/styles/globals.css";
 
 export const metadata: Metadata = {
@@ -15,7 +16,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <Providers>{children}</Providers>
+        <Providers>
+          <Header />
+          {children}
+        </Providers>
       </body>
     </html>
   );
