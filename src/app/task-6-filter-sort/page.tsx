@@ -97,82 +97,189 @@
 
 "use client";
 
-import { useState, useMemo } from "react";
-import { mockProducts } from "@/data/products";
-import { Product } from "@/types/product";
-import { useProductFilters } from "@/hooks/useProductFilters";
-import { filterAndSortProducts } from "@/lib/productHelpers";
-import ProductModal from "@/components/ProductModal";
-import FilterSidebar from "@/components/task-6/FilterSidebar";
-import SortBar from "@/components/task-6/SortBar";
-import ProductGrid from "@/components/task-6/ProductGrid";
+import { useEffect, useMemo, useState } from "react";
+import { FilterSidebar } from "./_componenets/filter-sidebar";
+import { ProductTile } from "./_componenets/product-tile";
+import ProductModal from "./_componenets/product-modal";
+import { mockProducts } from "./_data/mockProducts";
+import { Category, Product, SORT_OPTIONS_META, SortOptionEnum } from "./_types";
+import { useProductFilters } from "./_hooks/useProductFilter";
 
 export default function Task6FilterSortPage() {
-  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  // TODO: Implement your solution here
+  // Hints:
+  // 1. Create state for filters (categories, price range, rating, inStock)
+  // 2. Create state for sorting (sortBy)
+  // 3. Create state for selected product (for modal)
+  // 4. Use useMemo to filter and sort products
+  // 5. Consider creating custom hooks (useProductFilters, useDebounce)
+  // 6. Implement URL sync with useSearchParams (optional but recommended)
 
-  // Custom hook for managing filters and URL sync
   const {
-    filters,
-    sortBy,
     handleCategoryChange,
-    handlePriceChange,
+    handleResetFilters,
+    products,
+    selectedCategories,
+    sortBy,
+    setSortBy,
+    minRating,
     handleRatingChange,
-    handleInStockChange,
-    handleSortChange,
-    resetFilters,
-  } = useProductFilters();
+  } = useProductFilters({ products: mockProducts });
 
-  // Memoized filtered and sorted products
-  const filteredAndSortedProducts = useMemo(
-    () => filterAndSortProducts(mockProducts, filters, sortBy),
-    [filters, sortBy],
-  );
+  // Modal state
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  // Modal handlers
+  const handleProductClick = (product: Product) => {
+    setSelectedProduct(product);
+  };
+
+  const handleCloseModal = () => {
+    setSelectedProduct(null);
+  };
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
+
+  // Block body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      // Calculate scrollbar width to prevent layout shift
+      const scrollbarWidth =
+        window.innerWidth - document.documentElement.clientWidth;
+
+      document.body.style.overflow = "hidden";
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    } else {
+      document.body.style.overflow = "unset";
+      document.body.style.paddingRight = "0px";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+      document.body.style.paddingRight = "0px";
+    };
+  }, [isMobileMenuOpen]);
 
   return (
     <div className="min-h-screen bg-gray-50">
       <div className="container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">
-            Product Catalog
+          <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-gray-900 mb-6">
+            Task 6: Product Catalog with Filters & Sort
           </h1>
-          <p className="text-gray-600">
-            Browse our collection of {mockProducts.length} products
+
+          {/* Arrow Button - visible only on mobile when sidebar is closed */}
+          {!isMobileMenuOpen && (
+            <button
+              onClick={toggleMobileMenu}
+              className="lg:hidden fixed left-0 top-1/2 -translate-y-1/2 z-30 bg-white shadow-lg rounded-r-lg p-2 hover:bg-gray-50 transition-all hover:pr-3"
+              aria-label="Open filters"
+            >
+              <svg
+                className="w-5 h-5 text-gray-700"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M9 5l7 7-7 7"
+                />
+              </svg>
+            </button>
+          )}
+
+          <div className="flex gap-6">
+            {/* Mobile Sidebar Overlay */}
+            {isMobileMenuOpen && (
+              <div
+                className="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden"
+                onClick={toggleMobileMenu}
+              />
+            )}
+
+            {/* Sidebar - sliding on mobile, static on desktop */}
+            <div
+              className={`fixed lg:static inset-y-0 left-0 z-50 lg:z-0 transform transition-transform duration-300 lg:transform-none ${
+                isMobileMenuOpen
+                  ? "translate-x-0"
+                  : "-translate-x-full lg:translate-x-0"
+              } w-4/5 sm:w-2/3 md:w-1/2 lg:w-1/3 xl:w-1/4 shadow-2xl lg:shadow-none`}
+            >
+              <FilterSidebar
+                selectedCategories={selectedCategories}
+                onCategoryChange={handleCategoryChange}
+                onReset={handleResetFilters}
+                minRating={minRating}
+                onRatingChange={handleRatingChange}
+                onClose={toggleMobileMenu}
+              />
+            </div>
+
+            <main className="w-full lg:w-2/3 xl:w-3/4 space-y-6">
+              <div className="bg-white rounded-lg shadow-md p-4 mb-6">
+                <div className="flex items-center justify-between">
+                  <p className="text-gray-600">
+                    Showing{" "}
+                    <span className="font-bold text-blue-600">
+                      {products.length}
+                    </span>{" "}
+                    products
+                  </p>
+
+                  {/* Temporary sort select */}
+                  <select
+                    value={sortBy}
+                    onChange={(e) =>
+                      setSortBy(e.target.value as SortOptionEnum)
+                    }
+                    className="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"
+                  >
+                    {SORT_OPTIONS_META.map((option) => (
+                      <option key={option.value} value={option.value}>
+                        {option.icon} {option.label}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                {products.map((product) => {
+                  return (
+                    <ProductTile
+                      key={product.id}
+                      product={product}
+                      onClick={() => handleProductClick(product)}
+                    />
+                  );
+                })}
+              </div>
+            </main>
+          </div>
+
+          <p className="text-sm text-gray-500 mt-2">
+            Available products: {products.length}
           </p>
         </div>
 
-        <div className="flex flex-col lg:flex-row gap-6">
-          {/* Sidebar with Filters */}
-          <FilterSidebar
-            filters={filters}
-            productsCount={filteredAndSortedProducts.length}
-            onCategoryChange={handleCategoryChange}
-            onPriceChange={handlePriceChange}
-            onRatingChange={handleRatingChange}
-            onInStockChange={handleInStockChange}
-            onReset={resetFilters}
-          />
-
-          {/* Main Content */}
-          <main className="lg:w-3/4 space-y-6">
-            {/* Sort Bar */}
-            <SortBar sortBy={sortBy} onSortChange={handleSortChange} />
-
-            {/* Products Grid */}
-            <ProductGrid
-              products={filteredAndSortedProducts}
-              onProductClick={setSelectedProduct}
-              onResetFilters={resetFilters}
-            />
-          </main>
+        <div className="bg-white rounded-lg shadow-md p-8 text-center">
+          <p className="text-gray-500 text-lg"></p>
+          <p className="text-gray-400 text-sm mt-2">
+            Check the comments at the top of this file for detailed requirements
+          </p>
         </div>
       </div>
 
-      {/* Product Details Modal */}
+      {/* Product Modal */}
       {selectedProduct && (
         <ProductModal
           product={selectedProduct}
           isOpen={!!selectedProduct}
-          onClose={() => setSelectedProduct(null)}
+          onClose={handleCloseModal}
         />
       )}
     </div>

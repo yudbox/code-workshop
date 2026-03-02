@@ -1027,3 +1027,39 @@ Legacy компонент (500 строк, нет тестов):
 ---
 
 **Good luck! 🎨 Quality code = professional pride!**
+
+---
+
+## 📝 ШПАРГАЛКА: Clean Code & Architecture
+
+**SOLID Principles:**
+
+- **S**RP: Один компонент = одна відповідальність
+- **O**CP: Відкритий для розширення, закритий для змін (composition > modification)
+- **L**SP: Subcomponents повинні працювати як base component
+- **I**SP: Маленькі focused interfaces (props)
+- **D**IP: Залежність від abstractions (інтерфейсів), не implementations
+
+**Clean Code Rules:**
+
+- Meaningful names (не a, temp, data1)
+- Функції < 20 рядків, одна задача
+- Avoid magic numbers (використовуй constants)
+- Early returns (guard clauses)
+- DRY: Don't Repeat Yourself
+- Comments для WHY, не WHAT
+
+**Architecture Patterns:**
+
+- Feature-Sliced Design: features/users/ui/api/model
+- Atomic Design: atoms → molecules → organisms → templates → pages
+- Layered: presentation → business → data
+
+**Design Patterns:**
+
+- Factory: створення об'єктів
+- Strategy: замінні алгоритми
+- Observer: subscriptions (useState, Context)
+- Facade: simple interface для complex system
+
+**Code Review:** Readability > Cleverness

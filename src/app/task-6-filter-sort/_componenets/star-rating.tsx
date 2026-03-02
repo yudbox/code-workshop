@@ -12,7 +12,7 @@ const sizeClasses = {
   lg: "w-6 h-6",
 };
 
-export default function StarRating({
+export function StarRating({
   rating,
   maxStars = 5,
   size = "md",

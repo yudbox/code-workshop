@@ -52,26 +52,91 @@
  * - Может сравниваться с TanStack Query/SWR
  */
 
-"use client";
+/**
+ * ЗАДАНИЕ 5: Custom Hook для API с Caching и Retry Logic ✅
+ *
+ * Реализация: useFetch hook - все в одном файле!
+ *
+ * Features (все в useFetch.ts):
+ * ✅ In-memory caching с TTL
+ * ✅ Request deduplication
+ * ✅ Retry logic с exponential backoff
+ * ✅ AbortController для cleanup
+ * ✅ Auto-refetch по интервалу
+ * ✅ TypeScript generics
+ * ✅ onSuccess/onError callbacks
+ *
+ * Демонстрация:
+ * 1. UsersList - основной список (первый запрос)
+ * 2. UsersCount - получает данные из кеша (deduplication)
+ * 3. UsersWithError - демонстрирует retry logic
+ * 4. UsersAutoRefetch - авто-обновление каждые 10 секунд
+ */
 
+import { UsersList } from "./UsersList";
+import { UsersCount } from "./UsersCount";
+import { UsersWithError } from "./UsersWithError";
+import { UsersAutoRefetch } from "./UsersAutoRefetch";
+
+/**
+ * Главная страница с демонстрациями
+ */
 export default function Task5CustomHookPage() {
   return (
-    <div className="container mx-auto px-4 py-8">
-      <h1 className="text-3xl font-bold mb-6">Task 5: Custom useFetch Hook</h1>
-
-      <div className="bg-white rounded-lg shadow-md p-6">
+    <div className="container mx-auto px-4 py-8 max-w-6xl">
+      {/* Header */}
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold mb-2">
+          Task 5: Custom useFetch Hook ✅
+        </h1>
         <p className="text-gray-600 mb-4">
-          Создайте универсальный useFetch hook с caching и retry logic
+          Универсальный hook для API запросов -{" "}
+          <strong>все в одном файле!</strong>
         </p>
 
-        {/* Ваш код здесь */}
+        {/* Features */}
+        <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mb-4">
+          <h3 className="font-bold mb-2">✨ Features (все в useFetch.ts):</h3>
+          <ul className="grid grid-cols-2 gap-2 text-sm">
+            <li>✅ In-memory caching с TTL</li>
+            <li>✅ Request deduplication</li>
+            <li>✅ Retry с exponential backoff</li>
+            <li>✅ AbortController cleanup</li>
+            <li>✅ Auto-refetch интервал</li>
+            <li>✅ TypeScript generics</li>
+          </ul>
+        </div>
+      </div>
 
-        {/* 
-          Создайте несколько компонентов-примеров:
-          - UsersList (использует useFetch для /users)
-          - UserProfile (использует useFetch для /users/1)
-          - Покажите deduplication (два компонента, один URL)
-        */}
+      {/* Demos */}
+      <div className="space-y-4">
+        <UsersList />
+        {/* <UsersCount />
+        <UsersWithError />
+        <UsersAutoRefetch /> */}
+      </div>
+
+      {/* Instructions */}
+      <div className="mt-8 bg-gray-50 border border-gray-200 rounded-lg p-6">
+        <h3 className="font-bold mb-2">🧪 Testing Instructions:</h3>
+        <ol className="list-decimal list-inside space-y-2 text-sm text-gray-700">
+          <li>
+            <strong>Cache & Deduplication:</strong> Обрати внимание на console -
+            Demo 1 делает запрос, Demo 2 получает данные из кеша
+          </li>
+          <li>
+            <strong>Retry Logic:</strong> Нажми кнопку в Demo 3 - увидишь 3
+            retry попытки с задержкой 1s, 2s, 4s
+          </li>
+          <li>
+            <strong>Auto Refetch:</strong> Запусти Demo 4 - данные будут
+            обновляться каждые 10 секунд
+          </li>
+          <li>
+            <strong>Manual Refetch:</strong> Нажми "🔄 Refetch" в Demo 1 - кеш
+            очистится и запрос выполнится заново
+          </li>
+        </ol>
       </div>
     </div>
   );

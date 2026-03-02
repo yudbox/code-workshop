@@ -1521,3 +1521,29 @@ jobs:
 ```
 
 **Вывод:** Используй нативный HTML где возможно! 🎯
+
+---
+
+## 📝 ШПАРГАЛКА
+
+**WCAG 2.1 AA - Основы:**
+
+- Контраст: 4.5:1 текст, 3:1 крупный текст
+- Все интерактивные элементы доступны с клавиатуры (Tab/Enter/Space/Esc)
+- Alt text для изображений (пустой для декоративных)
+- Labels для всех form inputs
+- Focus visible: 2px outline + 2px offset
+
+**ARIA (только когда нет семантического HTML):**
+
+- role, aria-label, aria-labelledby, aria-describedby
+- aria-live для динамических обновлений
+- aria-expanded, aria-hidden, aria-disabled для состояний
+
+**Тестирование:**
+
+- Автоматика: jest-axe + Lighthouse
+- Ручное: клавиатура + NVDA/JAWS/VoiceOver
+- 44×44px минимум для touch targets
+
+**Золотое правило:** Семантический HTML прежде всего! `<button>` лучше чем `<div role="button">`

@@ -915,3 +915,37 @@ style.abc123.css (hash в назві)
 ---
 
 **Good luck! 🚀 Покажи що розумієш API architecture!**
+
+---
+
+## 📝 ШПАРГАЛКА: APIs Architecture
+
+**REST API:**
+
+- HTTP methods: GET, POST, PUT/PATCH, DELETE
+- Status codes: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 404 Not Found, 500 Error
+- Pagination: ?page=1&limit=20, cursor-based для великих даних
+- Versioning: /api/v1/users
+
+**GraphQL:**
+
+- Один endpoint, flexible queries
+- No over-fetching/under-fetching
+- Schema + resolvers
+- Складніше caching ніж REST
+
+**tRPC:**
+
+- End-to-end TypeScript type safety
+- RPC-style (procedure calls)
+- Ідеально для monorepo (Next.js fullstack)
+
+**WebSocket:**
+
+- Real-time двосторонній зв'язок
+- Server Push без polling
+- Використання: chat, notifications, live updates
+
+**Security:** JWT auth, rate limiting (debounce на frontend), input validation, HTTPS
+
+**Performance:** Caching (Map/Redis), batching requests, pagination, avoid N+1 problem

@@ -728,3 +728,44 @@ Containers: Azure Container Registry
 ---
 
 **Good luck! ☁️ Cloud is cloud - concepts are universal!**
+
+---
+
+## 📝 ШПАРГАЛКА: Azure для Frontend
+
+**Azure Static Web Apps:**
+
+- Безкоштовний SSL + CDN
+- Auto deploy з GitHub/Azure DevOps
+- Підтримка Next.js, React, Vue
+- Serverless APIs через Azure Functions
+- Custom domains + staging environments
+
+**Azure App Service:**
+
+- Managed hosting для Node.js/Next.js
+- Auto-scaling + load balancing
+- Деплой: Git, ZIP, Docker, VS Code extension
+- Slots для staging/production
+
+**Azure Functions (Serverless):**
+
+- Triggers: HTTP, Timer, Queue, Blob
+- Підтримка Node.js/TypeScript
+- Pay-per-execution
+- Consumption Plan vs Premium Plan
+
+**Azure DevOps CI/CD:**
+
+- Pipelines (YAML config)
+- Repos, Boards, Test Plans
+- Artifacts для packages
+- Integration з GitHub
+
+**Monitoring:**
+
+- Application Insights (APM)
+- Log Analytics, Metrics
+- Performance профілювання
+
+**Аналоги:** Static Web Apps = Vercel, App Service = Heroku, Functions = AWS Lambda

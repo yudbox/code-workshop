@@ -1134,3 +1134,52 @@ SEO:
 ---
 
 **Good luck! 🚀 Покажи що розумієш сучасний Next.js!**
+
+---
+
+## 📝 ШПАРГАЛКА: Next.js Full-Stack
+
+**App Router vs Pages Router:**
+
+- App Router (новий): Server Components за замовчуванням, layouts, streaming SSR, паралельний data fetching
+- Pages Router (старий): простіше, Client Components, getServerSideProps/getStaticProps
+
+**Server vs Client Components:**
+
+- Server: доступ до DB/secrets, менший bundle, SEO, НЕМАЄ useState/useEffect
+- Client ("use client"): interactivity, hooks, browser APIs, event handlers
+
+**Server Actions:**
+
+- Функції "use server" - виконуються на сервері
+- Використання: forms, DB mutations, без API routes
+- Automatic revalidation + type-safety
+
+**Rendering Strategies:**
+
+- **SSG**: build time, ультра-швидкий, статичні сторінки (blog, docs)
+- **SSR**: request time, персоналізація, свіжі дані (dashboard)
+- **ISR**: revalidate, best of both (products, news)
+- **CSR**: client-side, interactive apps
+
+**Route Handlers (app/api/route.ts):**
+
+- GET, POST, PUT, DELETE, PATCH
+- Web Standard Request/Response
+- Streaming support
+- Edge Runtime option (runtime = "edge")
+
+**Коли що:**
+
+- Server Components: data fetching, статика, SEO
+- Client Components: forms, interactivity, useState/useEffect
+- Server Actions: form submissions, DB operations
+- Route Handlers: public API, webhooks, external clients
+
+**Аналогії:**
+
+- Server Components = кухня (готує на сервері)
+- Client Components = бар (готує у браузері)
+- SSG = заморожена піца
+- SSR = піца на замовлення
+- ISR = піца у вітрині

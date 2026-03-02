@@ -620,4 +620,43 @@ export default { Button, Modal };
 9. **Bundle analysis** - Regular checks (visualizer)
 10. **Versioning** - Semantic versioning + changesets
 
-**Remember:** Build tool = foundation для shared library. Master both Vite (modern) and Webpack (enterprise)! 🏗️
+## **Remember:** Build tool = foundation для shared library. Master both Vite (modern) and Webpack (enterprise)! 🏗️
+
+## 📝 ШПАРГАЛКА: Build Tools
+
+**Vite vs Webpack:**
+
+- Vite: esbuild, мгновенный HMR, ESM-based dev server, built-in library mode
+- Webpack: mature ecosystem, Module Federation, сложные setups
+
+**Library Bundling (Vite):**
+
+```js
+build: {
+  lib: { entry: 'src/index.ts', formats: ['es', 'cjs', 'umd'] },
+  rollupOptions: { external: ['react', 'react-dom'] }
+}
+```
+
+**Module Federation (Webpack 5):**
+
+- Runtime sharing между apps (remotes + host)
+- Shared dependencies (singleton React)
+- Microfrontends architecture
+
+**Tree Shaking:**
+
+1. sideEffects: false
+2. ESM imports
+3. Named exports
+4. Individual entry points
+
+**Optimization:**
+
+- Code splitting (import())
+- Minification (Terser/esbuild)
+- Compression (Gzip/Brotli)
+- Bundle analysis (visualizer)
+- Cache busting ([contenthash])
+
+**Собеседование:** Объясняй через аналогии + trade-offs

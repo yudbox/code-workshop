@@ -1337,3 +1337,50 @@ const deferredQuery = useDeferredValue(query);
 10. **Custom Hooks** - извлекай reusable logic
 
 **Golden Rule:** Function components + Hooks = default choice. Classes ТОЛЬКО для Error Boundaries. 🎯
+
+---
+
+## 📝 ШПАРГАЛКА: React Hooks
+
+**Основні Hooks:**
+
+- **useState**: локальний state, setCount(prev => prev + 1)
+- **useEffect**: side effects (fetch, subscriptions, timers), cleanup function
+- **useContext**: читати context без Consumer
+- **useReducer**: складний state, як Redux
+- **useRef**: DOM refs, mutable values (БЕЗ re-render)
+
+**Оптимізація:**
+
+- **useMemo**: memoize результат вичислень (дорогі calculations)
+- **useCallback**: memoize функції (для memo components)
+- **React.memo**: пропускати re-render якщо props не змінилися
+
+**React 18+ Hooks:**
+
+- **useTransition**: non-blocking state updates (startTransition)
+- **useDeferredValue**: deferred version of value
+- **useId**: unique ID for SSR (accessibility)
+- **useSyncExternalStore**: для external stores (Redux, Zustand)
+
+**Advanced:**
+
+- **useLayoutEffect**: ДО paint (для DOM measurements)
+- **useImperativeHandle**: custom ref API (forwardRef)
+- **useDebugValue**: label в DevTools
+- **useInsertionEffect**: для CSS-in-JS libraries
+
+**Lifecycle відповідність:**
+
+- componentDidMount: useEffect(() => {}, [])
+- componentDidUpdate: useEffect(() => {}, [deps])
+- componentWillUnmount: useEffect(() => { return () => cleanup }, [])
+- shouldComponentUpdate: React.memo()
+- getDerivedStateFromProps: просто вичислити під час render
+
+**Коли використовувати:**
+
+- useMemo/useCallback: ПІСЛЯ profiling, не зарані!
+- useReducer: коли state logic складна (багато setState)
+- useLayoutEffect: ТІЛЬКИ DOM measurements, інакше useEffect
+- useTransition: дорогі updates що не повинні блокувати UI

@@ -22,10 +22,42 @@ export interface FilterState {
 }
 
 export type SortOption =
-  | "price-asc"
-  | "price-desc"
-  | "rating-asc"
-  | "rating-desc"
-  | "name-asc"
-  | "name-desc"
-  | "newest";
+  | "default" // Без сортировки
+  | "price-asc" // Цена: дешевые → дорогие
+  | "price-desc" // Цена: дорогие → дешевые
+  | "rating-asc" // Рейтинг: низкий → высокий
+  | "rating-desc" // Рейтинг: высокий → низкий
+  | "name-asc" // Название: A → Z
+  | "name-desc" // Название: Z → A
+  | "date-desc";
+
+export enum SortOptionEnum {
+  DEFAULT = "default",
+  PRICE_ASC = "price-asc",
+  PRICE_DESC = "price-desc",
+  RATING_ASC = "rating-asc",
+  RATING_DESC = "rating-desc",
+  NAME_ASC = "name-asc",
+  NAME_DESC = "name-desc",
+  DATE_DESC = "date-desc",
+}
+
+/**
+ * ✅ Метаданные для UI
+ */
+export interface SortOptionMeta {
+  value: SortOption;
+  label: string;
+  icon: string;
+}
+
+export const SORT_OPTIONS_META: SortOptionMeta[] = [
+  { value: "default", label: "Default", icon: "🔄" },
+  { value: "price-asc", label: "Price: Low to High", icon: "💰↑" },
+  { value: "price-desc", label: "Price: High to Low", icon: "💰↓" },
+  { value: "rating-desc", label: "Rating: High to Low", icon: "⭐↓" },
+  { value: "rating-asc", label: "Rating: Low to High", icon: "⭐↑" },
+  { value: "name-asc", label: "Name: A to Z", icon: "🔤↑" },
+  { value: "name-desc", label: "Name: Z to A", icon: "🔤↓" },
+  { value: "date-desc", label: "Newest First", icon: "📅↓" },
+];

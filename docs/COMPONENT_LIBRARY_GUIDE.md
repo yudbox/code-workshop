@@ -636,4 +636,53 @@ npx @company/ui-codemod v1-to-v2
 9. **TypeScript** - type-safe APIs
 10. **Monorepo** - Turborepo/Nx для management
 
-**Remember:** Component Library = Product! Treat consumers как customers 🎯
+## **Remember:** Component Library = Product! Treat consumers как customers 🎯
+
+## 📝 ШПАРГАЛКА: Component Library
+
+**Design System основы:**
+
+- Design Tokens: colors, spacing, typography, shadows (single source of truth)
+- Components: Button, Input, Modal, Dropdown (reusable building blocks)
+- Documentation: Storybook (living docs + playground)
+- Versioning: Semantic (major.minor.patch) + Changesets
+
+**Compound Components Pattern:**
+
+```tsx
+<Modal>
+  <Modal.Header>{title}</Modal.Header>
+  <Modal.Body>{content}</Modal.Body>
+  <Modal.Footer>
+    <Button>OK</Button>
+  </Modal.Footer>
+</Modal>
+```
+
+Benefits: flexible, composable, меньше props
+
+**Versioning Strategy:**
+
+- Major: breaking changes (6+ months deprecation)
+- Minor: new features (backward compatible)
+- Patch: bug fixes
+
+**Testing:**
+
+- Unit: Jest + React Testing Library
+- Visual Regression: Chromatic/Percy
+- a11y: jest-axe + Storybook addon
+
+**Publishing:**
+
+1. Build (ESM + CJS + UMD)
+2. Generate types (.d.ts)
+3. npm publish / Lerna / Changesets
+4. Document breaking changes
+
+**Maintenance:**
+
+- Deprecation warnings console.warn()
+- Migration guides
+- Codemods для auto migration
+- Changelog + Release notes
